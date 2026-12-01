@@ -480,3 +480,102 @@ details.estates[open] summary { margin-bottom: 10px; }
 .lock-btn { background: transparent; border: 1.5px solid rgba(255,255,255,.45); color: #fff; border-radius: 999px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; margin-left: auto; flex: 0 0 auto; }
 .lock-btn:hover { background: rgba(255,255,255,.12); }
 @media print { .lock-btn { display: none; } }
+
+/* =====================================================================
+   Business plan and ₹1 lakh simulator (#/business)
+   ===================================================================== */
+.biz-promo { background: linear-gradient(120deg, #fff6e0, #fdf0d3); border-color: #f0d9a3; }
+.biz-promo h3 { color: var(--earth-600); }
+.biz-promo-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.biz-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.biz-tabs a { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--forest-600); color: var(--forest-700); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.biz-tabs a:hover { background: var(--leaf-100); }
+.biz-tabs a[aria-current="page"] { background: var(--forest-700); border-color: var(--forest-700); color: var(--white); }
+.biz-links { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 8px; font-size: .92rem; }
+.biz h2 { margin-top: 30px; }
+.biz .section h2 { margin-top: 0; }
+.biz-stats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.biz-stats.ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sim-stats .stat.warn b { color: var(--amber); }
+.biz-chart { margin-top: 14px; padding: 12px 14px; }
+.biz-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.biz-table th, .biz-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.45; }
+.biz-table thead th { background: var(--sand-100); color: var(--forest-800); font-weight: 600; white-space: nowrap; }
+.biz-table tbody th { font-weight: 600; color: var(--forest-800); min-width: 150px; }
+.biz-table td.num { text-align: right; white-space: nowrap; }
+.biz-table tr.total td { font-weight: 700; background: var(--sand-50); }
+.biz-table tbody tr:last-child th, .biz-table tbody tr:last-child td { border-bottom: 0; }
+.biz-services td:nth-child(2) { white-space: nowrap; }
+.biz-two h3 { font-size: 1.02rem; margin: 0 0 8px; color: var(--forest-800); }
+.biz-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.biz-phase .when { font-size: .85rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.biz-phase .tick-list { margin: 0; font-size: .92rem; }
+.biz-gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.biz-gate h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.02rem; }
+.biz-gate p { margin: 6px 0 0; }
+.biz-gate p b { color: var(--forest-800); }
+.biz-diamond { width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid var(--forest-600); display: inline-block; flex: none; }
+.biz-gate.key { border-color: var(--gold-600); box-shadow: 0 0 0 2px rgba(201,138,27,.25); }
+.biz-gate.key .biz-diamond { background: var(--gold-400); border-color: var(--gold-600); }
+.biz-gate .here { font-size: .75rem; font-weight: 700; background: var(--gold-400); color: var(--forest-900); border-radius: 999px; padding: 2px 8px; }
+.biz-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.biz-week h3 { font-size: 1rem; color: var(--forest-800); }
+.biz-check { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.biz-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: .93rem; line-height: 1.45; }
+.biz-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--forest-700); flex: none; }
+.biz-check input:checked + span { color: var(--muted); }
+.biz-toolbar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 16px 22px; align-items: start; }
+.biz-label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.biz-seg { display: inline-flex; border: 2px solid var(--forest-600); border-radius: 999px; overflow: hidden; }
+.biz-seg-btn { font: inherit; font-weight: 600; font-size: .92rem; background: var(--white); color: var(--forest-700); border: 0; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.biz-seg-btn + .biz-seg-btn { border-left: 1px solid var(--forest-600); }
+.biz-seg-btn.on { background: var(--forest-700); color: var(--white); }
+.biz-toolbar p { margin: 6px 0 0; }
+.biz-delay { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.biz-delay input { max-width: 110px; }
+.biz-delay .small { font-weight: 400; line-height: 1.35; }
+.biz-tool-buttons { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.biz input[type="number"] { font: inherit; font-size: .95rem; padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--sand-50); min-height: 38px; width: 100%; }
+.biz input[type="number"]:focus { outline: 3px solid var(--gold-400); outline-offset: 1px; border-color: var(--forest-700); }
+.biz-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.biz-groups h3 { font-size: 1rem; color: var(--forest-800); margin: 0 0 10px; }
+.biz-how { margin-top: 14px; }
+.biz-how summary { cursor: pointer; font-weight: 600; color: var(--forest-800); }
+.biz-how ul { margin: 10px 0 0; font-size: .92rem; }
+.biz-grid { border-collapse: collapse; font-size: .88rem; }
+.biz-grid th, .biz-grid td { padding: 4px; border-bottom: 1px solid var(--line); text-align: center; }
+.biz-grid thead th { background: var(--sand-100); color: var(--forest-800); font-weight: 600; min-width: 48px; }
+.biz-grid tbody th { text-align: left; white-space: nowrap; padding: 4px 10px; font-weight: 600; color: var(--forest-800); }
+.biz-grid th:first-child { position: sticky; left: 0; z-index: 1; background: var(--white); box-shadow: 1px 0 0 var(--line); }
+.biz-grid thead th:first-child { background: var(--sand-100); }
+.biz-grid input[type="number"] { width: 48px; min-height: 34px; padding: 4px 2px; text-align: center; }
+.biz-months td.num { text-align: right; }
+.biz-months td.neg { color: var(--red); font-weight: 600; }
+.biz-months tr.over td, .biz-months tr.over th { background: var(--amber-bg); }
+.biz-months tr.total th, .biz-months tr.total td { background: var(--sand-100); font-weight: 700; }
+.biz-months input[type="number"] { width: 130px; min-height: 34px; padding: 4px 8px; text-align: right; }
+@media (max-width: 960px) {
+  .biz-stats.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .biz-stats.ten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .biz-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .biz-gates { grid-template-columns: minmax(0, 1fr); }
+  .biz-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .biz-tool-buttons { flex-direction: row; flex-wrap: wrap; align-items: center; }
+}
+@media (max-width: 640px) {
+  .biz-phases, .biz-weeks, .biz-groups, .biz-two { grid-template-columns: minmax(0, 1fr); }
+  .biz-promo-btns { justify-content: flex-start; }
+  .biz-table tbody th { min-width: 120px; }
+  .biz-seg-btn { padding: 8px 12px; }
+  .biz-table.stack thead { display: none; }
+  .biz-table.stack, .biz-table.stack tbody, .biz-table.stack tr, .biz-table.stack th, .biz-table.stack td { display: block; width: 100%; }
+  .biz-table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .biz-table.stack tr:last-child { border-bottom: 0; }
+  .biz-table.stack th, .biz-table.stack td { border: 0; padding: 3px 16px; white-space: normal; min-width: 0; }
+  .biz-table.stack tbody th { font-size: 1rem; padding-bottom: 6px; }
+  .biz-table.stack td::before { content: attr(data-label); display: block; font-size: .76rem; font-weight: 600; color: var(--muted); }
+}
+@media print {
+  .biz-tabs, .biz-toolbar, .biz-links { display: none !important; }
+  .biz-stats.ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
