@@ -326,3 +326,8 @@ details.estates { background: var(--white); border: 1px solid var(--line); borde
 details.estates summary { cursor: pointer; font-weight: 600; color: var(--forest-800); }
 details.estates[open] summary { margin-bottom: 10px; }
 .note-line { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+
+.fac-group { margin-top: 18px; }
+.fac-group h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.fac-rows li { padding: 10px 14px; line-height: 1.5; }
+.fac-card.f-conv { border-left-color: var(--forest-600); }

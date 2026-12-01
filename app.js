@@ -107,13 +107,29 @@
       return c ? '<a class="chip" href="#/zone/' + c + '">' + esc(e) + chem + "</a>" : '<span class="chip">' + esc(e) + chem + "</span>";
     }).join("") + "</div>";
   }
-  var FAC_TYPES = { tsdf: "fac_tsdf", incin: "fac_incin", cetp: "fac_cetp", fetp: "fac_fetp", ewaste: "fac_ewaste", cbwtf: "fac_cbwtf" };
+  var FAC_TYPES = { tsdf: "fac_tsdf", incin: "fac_incin", cetp: "fac_cetp", fetp: "fac_fetp", conv: "fac_conv", ewaste: "fac_ewaste", cbwtf: "fac_cbwtf" };
+  var FAC_ORDER = ["tsdf", "incin", "cetp", "fetp", "conv", "cbwtf", "ewaste"];
+  function facilityRow(f, showDistrict) {
+    return "<li><b>" + esc(f.name) + '</b> <span class="muted small">· ' + esc(tr(f, "place")) +
+      (showDistrict ? " · " + esc(tr(districtById[f.district])) : "") + "</span><br>" +
+      '<span class="small">' + esc(tr(f, "what")) + '</span> <a class="small" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + " ↗</a></li>";
+  }
+  function facilityGroups(facs, showDistrict) {
+    return FAC_ORDER.map(function (type) {
+      var list = facs.filter(function (f) { return f.type === type; });
+      if (!list.length) return "";
+      var body = type === "ewaste"
+        ? '<ul class="clean-list fac-rows">' + list.map(function (f) { return facilityRow(f, showDistrict); }).join("") + "</ul>"
+        : '<div class="grid grid-2">' + list.map(function (f) { return facilityCard(f, showDistrict); }).join("") + "</div>";
+      return '<div class="fac-group"><h3>' + esc(t(FAC_TYPES[type])) + ' <span class="sub-count">(' + list.length + ")</span></h3>" + body + "</div>";
+    }).join("");
+  }
   function facilityCard(f, showDistrict) {
     var wl = f.wastes.map(function (id) {
       var w = wasteById[id];
       return w ? '<a class="chip" href="#/waste/' + id + '">' + esc(tr(w)) + "</a>" : "";
     }).join("");
-    return '<div class="card fac-card f-' + f.type + '"><span class="type">' + esc(t(FAC_TYPES[f.type])) + "</span>" +
+    return '<div class="card fac-card f-' + f.type + '">' +
       "<h3>" + esc(f.name) + "</h3><p>" + esc(tr(f, "what")) + "</p>" +
       '<div class="meta">' + esc(tr(f, "place")) + (showDistrict ? " · " + esc(tr(districtById[f.district])) : "") + " " + statusPill(f.status) + "</div>" +
       (f.serves ? '<div class="meta">' + esc(t("serves")) + ": " + esc([f.district].concat(f.serves).map(function (d) { return tr(districtById[d]); }).join(", ")) + "</div>" : "") +
@@ -434,8 +450,7 @@
       '<section class="section"><h2>' + esc(t("industries")) + "</h2>" + chips(d.industries) + "</section>" +
       '<section class="section"><h2>' + esc(t("typical_waste")) + "</h2>" + wasteGrid(d.wastes) + "</section>" +
       '<section class="section"><h2>' + esc(t("facilities_h")) + (facs.length ? ' <span class="sub-count">(' + facs.length + ")</span>" : "") + "</h2>" +
-      (facs.length ? '<div class="grid grid-2">' + facs.map(function (f) { return facilityCard(f, false); }).join("") + "</div>"
-                   : '<p class="muted">' + esc(t("facilities_soon")) + "</p>") + "</section>" +
+      (facs.length ? facilityGroups(facs, false) : '<p class="muted">' + esc(t("facilities_soon")) + "</p>") + "</section>" +
       '<section class="section"><h2>' + esc(t("in_district")) + "</h2>" +
       (inside ? '<div class="place-list">' + inside + "</div>" : "") +
       '<div id="miniMap" class="mini-map" role="region" aria-label="' + esc(t("on_map")) + '"></div></section>' +
@@ -589,8 +604,8 @@
       "</div>" +
       '<section class="section"><h2>' + esc(t("w_found")) + "</h2>" +
       (found.length ? '<div class="place-list">' + found.join("") + "</div>" : '<p class="muted">' + esc(t("w_found_none")) + "</p>") + "</section>" +
-      (facs.length ? '<section class="section"><h2>' + esc(t("w_facilities")) + ' <span class="sub-count">(' + facs.length + ')</span></h2><p class="muted">' + esc(t("w_facilities_note")) + '</p><div class="grid grid-2">' +
-        facs.map(function (f) { return facilityCard(f, true); }).join("") + "</div></section>" : "") +
+      (facs.length ? '<section class="section"><h2>' + esc(t("w_facilities")) + ' <span class="sub-count">(' + facs.length + ')</span></h2><p class="muted">' + esc(t("w_facilities_note")) + "</p>" +
+        facilityGroups(facs, true) + "</section>" : "") +
       (related.length ? '<section class="section"><h2>' + esc(t("related")) + '</h2><div class="grid grid-3">' + related.map(wasteCard).join("") + "</div></section>" : "") +
       "</div>";
   }
