@@ -3,64 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KachoMaal – Gujarat Waste Exchange</title>
-  <meta name="description" content="A free, bilingual (Gujarati and English) map of waste across Gujarat: what each district, city and industrial estate produces, who can use it, and whether the exchange is legal.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KachoMaal – private</title>
   <meta name="theme-color" content="#14432f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314432f'/%3E%3Cpath d='M20 38c0-11 9-20 24-20-1 15-9 24-20 24-2 0-3 0-4-1l-6 6-3-3 6-6c-1-1-1-1-1-2z' fill='%23f2c46d'/%3E%3C/svg%3E">
-
-  <!-- Fonts: Noto Sans + Noto Sans Gujarati -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
-
-  <!-- Map library (Leaflet) – free, uses OpenStreetMap -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#app" id="skipLink">Skip to content</a>
-
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#/" aria-label="Home">
+      <span class="brand">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#f2c46d"/>
           <path d="M20 38c0-11 9-20 24-20-1 15-9 24-20 24-2 0-3 0-4-1l-6 6-3-3 6-6c-1-1-1-1-1-2z" fill="#14432f"/>
         </svg>
         <span class="brand-text">
-          <span class="brand-name" id="brandName">KachoMaal</span>
-          <span class="brand-sub" id="brandSub">Gujarat Waste Exchange</span>
+          <span class="brand-name">KachoMaal</span>
+          <span class="brand-sub">Gujarat Waste Exchange</span>
         </span>
-      </a>
-      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Gujarati">ગુજરાતી</button>
+      </span>
     </div>
-    <nav class="site-nav" aria-label="Main">
-      <ul id="navList">
-        <li><a href="#/" data-nav="home" data-key="nav_home">Home</a></li>
-        <li><a href="#/map" data-nav="map" data-key="nav_map">Map</a></li>
-        <li><a href="#/places" data-nav="places" data-key="nav_places">Places</a></li>
-        <li><a href="#/library" data-nav="library" data-key="nav_library">Waste library</a></li>
-        <li><a href="#/simulator" data-nav="simulator" data-key="nav_sim">Simulator</a></li>
-        <li><a href="#/rules" data-nav="rules" data-key="nav_rules">Rules &amp; safety</a></li>
-        <li><a href="#/plan" data-nav="plan" data-key="nav_plan">Our plan</a></li>
-        <li><a href="#/about" data-nav="about" data-key="nav_about">About</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <main id="app" tabindex="-1">
-    <noscript><p class="wrap">This website needs JavaScript switched on.</p></noscript>
+  <main class="lock-page">
+    <form class="card lock-card" id="lockForm" autocomplete="off">
+      <div class="lock-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+      </div>
+      <h1>Private website <span lang="gu">ખાનગી વેબસાઇટ</span></h1>
+      <p>Enter the password to open KachoMaal. <span lang="gu">કાચોમાલ ખોલવા માટે પાસવર્ડ લખો.</span></p>
+      <label for="pw">Password · <span lang="gu">પાસવર્ડ</span></label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+      <label class="lock-check"><input type="checkbox" id="showPw"><span>Show password · <span lang="gu">પાસવર્ડ બતાવો</span></span></label>
+      <label class="lock-check"><input type="checkbox" id="remember"><span>Remember on this device (only on your own phone or computer) · <span lang="gu">આ ડિવાઇસ પર યાદ રાખો</span></span></label>
+      <button class="btn btn-green" type="submit" id="openBtn">Open · <span lang="gu">ખોલો</span></button>
+      <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
-  <footer class="site-footer" id="footer"></footer>
+  <footer class="site-footer">
+    <div class="wrap"><p>Created by <a href="https://github.com/ashir-mansuri" target="_blank" rel="noopener">Ashir Mansuri</a></p></div>
+  </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="i18n.js"></script>
-  <script src="data-locations.js"></script>
-  <script src="data-wastes.js"></script>
-  <script src="data-admin.js"></script>
-  <script src="simulator.js"></script>
-  <script src="app.js"></script>
+  <script src="locked.js"></script>
+  <script>
+  /* KachoMaal password lock. The website is stored encrypted in locked.js
+     (AES-GCM 256-bit; key made from the password with PBKDF2-SHA256).
+     Without the password, locked.js cannot be read. */
+  (function () {
+    "use strict";
+    var STORE = "gwx-unlock";
+    var form = document.getElementById("lockForm"), pwIn = document.getElementById("pw");
+    var btn = document.getElementById("openBtn"), msg = document.getElementById("lockMsg");
+    var L = window.GWX_LOCKED;
+
+    function say(en, gu, bad) {
+      msg.textContent = en;
+      if (gu) { var s = document.createElement("span"); s.lang = "gu"; s.textContent = gu; msg.appendChild(s); }
+      msg.className = "lock-msg" + (bad ? " bad" : "");
+    }
+    function stop(en, gu) { say(en, gu, true); pwIn.disabled = true; btn.disabled = true; }
+
+    if (!L || !L.data) { stop("The file locked.js is missing. Make it with the lock tool and upload it next to this page.", "locked.js ફાઇલ મળતી નથી. લૉક ટૂલથી બનાવીને આ પાના સાથે અપલોડ કરો."); return; }
+    if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) { stop("This browser cannot open the locked website. Please use an up-to-date Chrome, Edge, Firefox or Safari.", "આ બ્રાઉઝરમાં લૉક વેબસાઇટ ખૂલી શકતી નથી. કૃપા કરીને નવું Chrome, Edge, Firefox કે Safari વાપરો."); return; }
+
+    function fromB64(str) { var bin = atob(str), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+    function toB64(buf) { var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+    function derive(pw) {
+      return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: fromB64(L.salt), iterations: L.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+      });
+    }
+    function decrypt(key) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(L.iv) }, key, fromB64(L.data)).then(function (buf) {
+        return JSON.parse(new TextDecoder().decode(buf));
+      });
+    }
+    function recall() { try { return sessionStorage.getItem(STORE) || localStorage.getItem(STORE); } catch (e) { return null; } }
+    function forget() { try { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); } catch (e) {} }
+    function keep(key, onDevice) {
+      return crypto.subtle.exportKey("raw", key).then(function (raw) {
+        var v = JSON.stringify({ s: L.salt, k: toB64(raw) });
+        try { sessionStorage.setItem(STORE, v); if (onDevice) localStorage.setItem(STORE, v); } catch (e) {}
+      });
+    }
+    function loadScript(src) {
+      return new Promise(function (done) {
+        var s = document.createElement("script"); s.src = src; s.crossOrigin = "";
+        s.onload = s.onerror = function () { done(); };
+        document.head.appendChild(s);
+        setTimeout(done, 8000);
+      });
+    }
+    function start(site) {
+      document.body.innerHTML = site.body;
+      return loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js").then(function () {
+        site.scripts.forEach(function (code) { var s = document.createElement("script"); s.text = code; document.body.appendChild(s); });
+        var lang = document.getElementById("langBtn");
+        if (lang) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "lock-btn"; b.id = "lockBtn"; b.title = "Lock · લૉક કરો"; b.setAttribute("aria-label", "Lock the website");
+          b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+          b.addEventListener("click", function () { forget(); location.reload(); });
+          lang.parentNode.insertBefore(b, lang);
+        }
+      });
+    }
+
+    document.getElementById("showPw").addEventListener("change", function (e) { pwIn.type = e.target.checked ? "text" : "password"; });
+
+    var saved = recall(), obj = null;
+    try { obj = saved ? JSON.parse(saved) : null; } catch (e) { obj = null; }
+    if (obj && obj.s === L.salt) {
+      say("Opening…", "ખૂલી રહી છે…");
+      crypto.subtle.importKey("raw", fromB64(obj.k), "AES-GCM", true, ["decrypt"]).then(decrypt).then(start)
+        .catch(function () { forget(); say("", ""); pwIn.focus(); });
+    } else {
+      if (saved) forget();
+      pwIn.focus();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pw = pwIn.value;
+      if (!pw) return;
+      btn.disabled = true;
+      say("Opening… this takes a few seconds.", "ખૂલી રહી છે… થોડી સેકન્ડ લાગશે.");
+      derive(pw).then(function (key) {
+        return decrypt(key).then(function (site) {
+          return keep(key, document.getElementById("remember").checked).then(function () { return start(site); });
+        });
+      }).catch(function () {
+        btn.disabled = false;
+        say("Wrong password. Please try again.", "ખોટો પાસવર્ડ. ફરી પ્રયાસ કરો.", true);
+        pwIn.select();
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

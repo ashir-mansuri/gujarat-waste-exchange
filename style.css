@@ -454,3 +454,29 @@ details.estates[open] summary { margin-bottom: 10px; }
   .note-list .kind { justify-self: start; }
 }
 .sim-stats .stat span { line-height: 1.3; display: block; margin-top: 2px; }
+
+/* =====================================================================
+   Password lock (login page and lock button)
+   ===================================================================== */
+.lock-page { min-height: calc(100vh - 190px); display: grid; place-items: center; padding: 32px 16px 48px; }
+.lock-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; }
+.lock-card h1 { font-size: 1.5rem; margin: 4px 0 0; line-height: 1.3; }
+.lock-card h1 span, .lock-card p span { display: block; font-size: .92em; color: var(--muted); font-weight: 600; }
+.lock-card p { margin: 0; line-height: 1.5; }
+.lock-card label { font-weight: 600; font-size: .9rem; color: var(--forest-800); }
+.lock-card input[type="password"], .lock-card input[type="text"] {
+  font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--sand-50); min-height: 48px; width: 100%;
+}
+.lock-card input:focus { outline: 3px solid var(--gold-400); outline-offset: 1px; border-color: var(--forest-700); }
+.lock-check { display: flex; align-items: center; gap: 8px; font-weight: 400 !important; color: var(--ink) !important; font-size: .9rem !important; }
+.lock-check input { width: 18px; height: 18px; accent-color: var(--forest-700); flex: 0 0 auto; }
+.lock-check { align-items: flex-start !important; line-height: 1.45; }
+.lock-check input { margin-top: 2px; }
+.lock-card .btn { min-height: 48px; font-size: 1.05rem; justify-content: center; }
+.lock-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--forest-800); display: grid; place-items: center; }
+.lock-msg { min-height: 1.4em; font-size: .92rem; color: var(--forest-800); }
+.lock-msg.bad { color: var(--red); font-weight: 600; }
+.lock-msg span { display: block; }
+.lock-btn { background: transparent; border: 1.5px solid rgba(255,255,255,.45); color: #fff; border-radius: 999px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; margin-left: auto; flex: 0 0 auto; }
+.lock-btn:hover { background: rgba(255,255,255,.12); }
+@media print { .lock-btn { display: none; } }
