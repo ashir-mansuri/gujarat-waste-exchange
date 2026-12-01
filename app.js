@@ -287,6 +287,10 @@
       "<h3>" + esc(t("pilot_title")) + "</h3><p>" + esc(t("pilot_text")) + "</p></div>" +
       '<a class="btn btn-green" href="#/district/' + pilot.id + '">' + esc(t("pilot_btn")) + "</a></div>" +
       '<p class="soon" style="margin-top:14px">' + esc(t("listings_soon")) + "</p></section>" +
+      '<section class="section"><div class="card sim-promo"><div><h3>' + esc(t("sim_title")) + "</h3><p>" + esc(t("sim_home_text")) + "</p>" +
+      '<div class="chips" style="margin-top:10px">' + (GWX.sim ? GWX.sim.presets.map(function (p) {
+        return '<a class="chip" href="#/simulator?preset=' + p.id + '">' + esc(tr(p)) + "</a>";
+      }).join("") : "") + '</div></div><a class="btn btn-green" href="#/simulator">' + esc(t("sim_open")) + "</a></div></section>" +
       '<section class="section"><h2>' + esc(t("home_badges")) + "</h2>" + badgeLegend() + "</section>" +
       '<section class="section"><div class="section-head"><h2>' + esc(t("home_regions")) + '</h2><a href="#/places">' + esc(t("see_all")) + "</a></div>" +
       '<div class="grid grid-auto">' + regions + "</div></section>" +
@@ -448,7 +452,7 @@
       '<div class="fact"><small>' + esc(t("facilities_h")) + "</small><b>" + facs.length + "</b></div>" +
       "</div>" +
       '<section class="section"><h2>' + esc(t("industries")) + "</h2>" + chips(d.industries) + "</section>" +
-      '<section class="section"><h2>' + esc(t("typical_waste")) + "</h2>" + wasteGrid(d.wastes) + "</section>" +
+      '<section class="section"><div class="section-head"><h2>' + esc(t("typical_waste")) + '</h2><a class="btn btn-ghost" href="#/simulator?district=' + d.id + '">' + esc(t("sim_simulate_district")) + "</a></div>" + wasteGrid(d.wastes) + "</section>" +
       '<section class="section"><h2>' + esc(t("facilities_h")) + (facs.length ? ' <span class="sub-count">(' + facs.length + ")</span>" : "") + "</h2>" +
       (facs.length ? facilityGroups(facs, false) : '<p class="muted">' + esc(t("facilities_soon")) + "</p>") + "</section>" +
       '<section class="section"><h2>' + esc(t("in_district")) + "</h2>" +
@@ -594,6 +598,7 @@
       crumbs([{ label: t("nav_library"), href: "#/library" }, { label: tr(cat), href: "#/library?cat=" + cat.id }, { label: tr(w) }]) +
       '<div class="detail-head"><div><h1>' + esc(tr(w)) + '</h1><div class="alt">' + esc(otherName(w)) + "</div></div>" + badge(w.badge) + "</div>" +
       '<p class="note-box note-' + w.badge + '">' + esc(t("badge_" + w.badge + "_desc")) + "</p>" +
+      (w.badge !== "red" ? '<p><a class="btn btn-green" href="#/simulator?waste=' + w.id + '">' + esc(t("sim_try")) + "</a></p>" : "") +
       '<div class="dl">' +
       '<div class="k">' + esc(t("w_src")) + "</div><div>" + esc(tr(w, "src")) + "</div>" +
       '<div class="k">' + esc(t("w_reuse")) + "</div><div>" + esc(tr(w, "reuse")) + "</div>" +
@@ -702,6 +707,10 @@
       case "zone": html = viewZone(id); nav = "places"; after = function () { afterZone(id); }; break;
       case "library": html = viewLibrary(r.query); after = afterLibrary; break;
       case "waste": html = viewWaste(id); nav = "library"; break;
+      case "simulator":
+        if (GWX.sim) { html = GWX.sim.view(r.query); after = GWX.sim.after; }
+        else html = viewNotFound();
+        break;
       case "rules": html = viewRules(); break;
       case "plan": html = viewPlan(); break;
       case "about": html = viewAbout(); break;
@@ -714,6 +723,13 @@
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
+
+  /* ---------- Helpers shared with simulator.js ---------- */
+  GWX.ui = {
+    t: t, tr: tr, esc: esc, badge: badge,
+    wasteById: wasteById, districtById: districtById,
+    districts: G.districts, categories: G.categories, wastes: G.wastes
+  };
 
   /* ---------- Start ---------- */
   document.getElementById("langBtn").addEventListener("click", function () {
