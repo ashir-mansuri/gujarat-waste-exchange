@@ -1,0 +1,55 @@
+# KachoMaal – Gujarat Waste Exchange
+
+**કચરો નહીં, કાચો માલ · Not waste, raw material**
+
+A free, bilingual (Gujarati and English) website that maps waste across Gujarat: what each district, city and industrial estate produces, what it can become, who can legally use it, and whether the exchange needs authorisation.
+
+Inspired by industrial symbiosis in Kalundborg, Denmark, where neighbouring factories share steam, water and by-products.
+
+## What's inside (Stage 2: app shell)
+
+- **Home**: search box, statewide numbers, the Bharuch pilot, the badge system, regions and waste categories
+- **Map**: all 34 district headquarters, 17 municipal corporations and 30 key industrial clusters (Leaflet + OpenStreetMap)
+- **Places**: every district by region, every municipal corporation, every mapped cluster, each with its own page
+- **Waste library**: 52 waste types in 15 categories, with filters by category and badge
+- **Waste pages**: where it comes from, what it can become, who can use it, handling, value, the rule that applies, and where it's found
+- **Rules & safety**, **Our plan** (roadmap) and **About**
+- Everything in **Gujarati and English**, with a language button at the top that the site remembers
+
+### The three badges
+
+| Badge | Meaning |
+| --- | --- |
+| 🟢 Free to exchange | Non-hazardous; anyone who can use it may take it |
+| 🟠 Authorised users only | Hazardous or under an EPR scheme; only GPCB-authorised or registered users, with the XGN paperwork |
+| 🔴 Not exchangeable | Must go to an authorised facility; shown for information only |
+
+## Files
+
+All files sit side by side – there are no folders.
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The page itself |
+| `style.css` | Colours, fonts and layout |
+| `app.js` | How the pages work (normally no need to edit) |
+| `i18n.js` | **Brand name and all website text**, in English and Gujarati |
+| `data-locations.js` | **Districts, municipal corporations and industrial clusters** |
+| `data-wastes.js` | **Waste categories, waste types, badges and rules** |
+
+To change the name, edit `GWX.config` at the top of `i18n.js`. To fix or add data, edit the two `data-` files: each place or waste type is one block between `{` and `}`.
+
+## Data status
+
+- Data last checked: 1 December 2026.
+- Every place is marked **"Needs checking"** until it has been confirmed against an official source. Change `status: "check"` to `status: "ok"` once confirmed.
+- Map markers show town or estate centres only, never a factory's exact location.
+- Coming next: full lists of talukas, municipalities and all GIDC estates; the Symbiosis Simulator; listings and matching.
+
+## Disclaimer
+
+For information only. Not legal or environmental advice. Always confirm with the Gujarat Pollution Control Board (GPCB).
+
+---
+
+Created by [Ashir Mansuri](https://github.com/ashir-mansuri)

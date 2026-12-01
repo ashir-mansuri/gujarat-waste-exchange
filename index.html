@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KachoMaal – Gujarat Waste Exchange</title>
+  <meta name="description" content="A free, bilingual (Gujarati and English) map of waste across Gujarat: what each district, city and industrial estate produces, who can use it, and whether the exchange is legal.">
+  <meta name="theme-color" content="#14432f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314432f'/%3E%3Cpath d='M20 38c0-11 9-20 24-20-1 15-9 24-20 24-2 0-3 0-4-1l-6 6-3-3 6-6c-1-1-1-1-1-2z' fill='%23f2c46d'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Noto Sans + Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+
+  <!-- Map library (Leaflet) – free, uses OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app" id="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#f2c46d"/>
+          <path d="M20 38c0-11 9-20 24-20-1 15-9 24-20 24-2 0-3 0-4-1l-6 6-3-3 6-6c-1-1-1-1-1-2z" fill="#14432f"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" id="brandName">KachoMaal</span>
+          <span class="brand-sub" id="brandSub">Gujarat Waste Exchange</span>
+        </span>
+      </a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Gujarati">ગુજરાતી</button>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="navList">
+        <li><a href="#/" data-nav="home" data-key="nav_home">Home</a></li>
+        <li><a href="#/map" data-nav="map" data-key="nav_map">Map</a></li>
+        <li><a href="#/places" data-nav="places" data-key="nav_places">Places</a></li>
+        <li><a href="#/library" data-nav="library" data-key="nav_library">Waste library</a></li>
+        <li><a href="#/rules" data-nav="rules" data-key="nav_rules">Rules &amp; safety</a></li>
+        <li><a href="#/plan" data-nav="plan" data-key="nav_plan">Our plan</a></li>
+        <li><a href="#/about" data-nav="about" data-key="nav_about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="wrap">This website needs JavaScript switched on.</p></noscript>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="i18n.js"></script>
+  <script src="data-locations.js"></script>
+  <script src="data-wastes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
