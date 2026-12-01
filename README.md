@@ -8,7 +8,7 @@ Inspired by industrial symbiosis in Kalundborg, Denmark, where neighbouring fact
 
 ## What's inside
 
-**Stage 3 (data):** all 34 districts now list their **talukas (268)**, **municipalities (151)** and **GIDC industrial estates (216)**. Bharuch, the pilot district, also has its **waste facilities** – TSDFs, CETPs, the final effluent treatment plant and an authorised e-waste recycler – each linked to its source.
+**Stage 3 (data):** all 34 districts now list their **talukas (268)**, **municipalities (151)** and **GIDC industrial estates (216)**. **Waste facilities (31)**, each linked to its source: Bharuch and the rest of South Gujarat in full (TSDFs, incinerators, CETPs, the Ankleshwar final effluent plant, e-waste recyclers and the Surat biomedical facility), plus every common hazardous waste TSDF and incinerator in Gujarat from CPCB's list.
 
 **Stage 2 (app shell):**
 
@@ -52,7 +52,7 @@ To change the name, edit `GWX.config` at the top of `i18n.js`. To fix or add dat
 - Talukas: 268 names on the public list (incl. the 17 new talukas from 2 Oct 2025); the official count is 265 – to be reconciled.
 - Municipalities: 151 names on the public list; the official count is 149 – to be reconciled.
 - GIDC estates: 216 estates from GIDC's official 2026-27 allotment price list; GIDC states 239 functional estates – the rest to be added. Estate names are shown in English, as GIDC lists them.
-- Coming next: waste facilities for every district, region by region; the Symbiosis Simulator; listings and matching.
+- Coming next: facilities for Central Gujarat, then Saurashtra & Kutch, then North Gujarat; the Symbiosis Simulator; listings and matching.
 
 ## Disclaimer
 

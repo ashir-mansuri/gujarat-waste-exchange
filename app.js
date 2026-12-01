@@ -107,7 +107,7 @@
       return c ? '<a class="chip" href="#/zone/' + c + '">' + esc(e) + chem + "</a>" : '<span class="chip">' + esc(e) + chem + "</span>";
     }).join("") + "</div>";
   }
-  var FAC_TYPES = { tsdf: "fac_tsdf", cetp: "fac_cetp", fetp: "fac_fetp", ewaste: "fac_ewaste" };
+  var FAC_TYPES = { tsdf: "fac_tsdf", incin: "fac_incin", cetp: "fac_cetp", fetp: "fac_fetp", ewaste: "fac_ewaste", cbwtf: "fac_cbwtf" };
   function facilityCard(f, showDistrict) {
     var wl = f.wastes.map(function (id) {
       var w = wasteById[id];
@@ -116,6 +116,7 @@
     return '<div class="card fac-card f-' + f.type + '"><span class="type">' + esc(t(FAC_TYPES[f.type])) + "</span>" +
       "<h3>" + esc(f.name) + "</h3><p>" + esc(tr(f, "what")) + "</p>" +
       '<div class="meta">' + esc(tr(f, "place")) + (showDistrict ? " · " + esc(tr(districtById[f.district])) : "") + " " + statusPill(f.status) + "</div>" +
+      (f.serves ? '<div class="meta">' + esc(t("serves")) + ": " + esc([f.district].concat(f.serves).map(function (d) { return tr(districtById[d]); }).join(", ")) + "</div>" : "") +
       (wl ? '<div class="name-chips">' + wl + "</div>" : "") +
       '<div class="src"><a href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + " ↗</a></div></div>";
   }
@@ -412,7 +413,7 @@
     var tal = nameList(G.talukas[id]);
     var mun = nameList(G.municipalities[id]);
     var est = (G.estates || {})[id] || [];
-    var facs = (G.facilities || []).filter(function (f) { return f.district === id; });
+    var facs = (G.facilities || []).filter(function (f) { return f.district === id || (f.serves || []).indexOf(id) >= 0; });
     var inside = corps.map(function (c) {
       return placeItem("#/city/" + c.id, tr(c), t("type_corp"), c.isNew ? '<span class="pill pill-new">' + esc(t("new_corp")) + "</span>" : "");
     }).concat(clusters.map(function (c) { return placeItem("#/zone/" + c.id, tr(c), typeLabel(c.type)); })).join("");

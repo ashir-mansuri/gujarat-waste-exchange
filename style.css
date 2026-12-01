@@ -316,6 +316,8 @@ html[lang="gu"] .fact small { text-transform: none; letter-spacing: 0; }
 .fac-card { border-left: 5px solid var(--sky-600); display: flex; flex-direction: column; gap: 6px; }
 .fac-card.f-tsdf { border-left-color: var(--earth-600); }
 .fac-card.f-ewaste { border-left-color: #7a5aa6; }
+.fac-card.f-incin { border-left-color: var(--gold-600); }
+.fac-card.f-cbwtf { border-left-color: var(--red); }
 .fac-card h3 { font-size: 1.02rem; margin: 0; }
 .fac-card .type { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
 html[lang="gu"] .fac-card .type { text-transform: none; letter-spacing: 0; }

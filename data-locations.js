@@ -113,7 +113,7 @@ GWX.districts = [
     industries: ["textiles", "diamonds", "chem", "steel", "ports", "sugar"],
     wastes: ["textile-cuttings", "yarn-waste", "dyeing-sludge", "etp-sludge", "ferrous-scrap", "steel-slag", "bagasse", "plastic-packaging"], status: "check" },
   { id: "tapi", en: "Tapi", gu: "તાપી", hq_en: "Vyara", hq_gu: "વ્યારા", region: "south", lat: 21.1100, lng: 73.3930,
-    industries: ["sugar", "paper", "agro"], wastes: ["bagasse", "lime-sludge", "crop-residue"], status: "check" },
+    industries: ["sugar", "paper", "power", "agro"], wastes: ["bagasse", "lime-sludge", "fly-ash", "crop-residue"], status: "check", note_en: "Ukai thermal power station is a large source of fly ash.", note_gu: "ઉકાઈ થર્મલ પાવર સ્ટેશન ફ્લાય એશનો મોટો સ્રોત છે." },
   { id: "navsari", en: "Navsari", gu: "નવસારી", hq_en: "Navsari", hq_gu: "નવસારી", region: "south", lat: 20.9467, lng: 72.9520,
     industries: ["agro", "sugar", "diamonds", "fisheries"], wastes: ["mango-waste", "bagasse", "fish-waste"], status: "check" },
   { id: "valsad", en: "Valsad", gu: "વલસાડ", hq_en: "Valsad", hq_gu: "વલસાડ", region: "south", lat: 20.5992, lng: 72.9342,
