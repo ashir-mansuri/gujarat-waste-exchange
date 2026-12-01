@@ -6,7 +6,11 @@ A free, bilingual (Gujarati and English) website that maps waste across Gujarat:
 
 Inspired by industrial symbiosis in Kalundborg, Denmark, where neighbouring factories share steam, water and by-products.
 
-## What's inside (Stage 2: app shell)
+## What's inside
+
+**Stage 3 (data):** all 34 districts now list their **talukas (268)**, **municipalities (151)** and **GIDC industrial estates (216)**. Bharuch, the pilot district, also has its **waste facilities** – TSDFs, CETPs, the final effluent treatment plant and an authorised e-waste recycler – each linked to its source.
+
+**Stage 2 (app shell):**
 
 - **Home**: search box, statewide numbers, the Bharuch pilot, the badge system, regions and waste categories
 - **Map**: all 34 district headquarters, 17 municipal corporations and 30 key industrial clusters (Leaflet + OpenStreetMap)
@@ -36,6 +40,7 @@ All files sit side by side – there are no folders.
 | `i18n.js` | **Brand name and all website text**, in English and Gujarati |
 | `data-locations.js` | **Districts, municipal corporations and industrial clusters** |
 | `data-wastes.js` | **Waste categories, waste types, badges and rules** |
+| `data-admin.js` | **Talukas, municipalities, GIDC estates and waste facilities** |
 
 To change the name, edit `GWX.config` at the top of `i18n.js`. To fix or add data, edit the two `data-` files: each place or waste type is one block between `{` and `}`.
 
@@ -44,7 +49,10 @@ To change the name, edit `GWX.config` at the top of `i18n.js`. To fix or add dat
 - Data last checked: 1 December 2026.
 - Every place is marked **"Needs checking"** until it has been confirmed against an official source. Change `status: "check"` to `status: "ok"` once confirmed.
 - Map markers show town or estate centres only, never a factory's exact location.
-- Coming next: full lists of talukas, municipalities and all GIDC estates; the Symbiosis Simulator; listings and matching.
+- Talukas: 268 names on the public list (incl. the 17 new talukas from 2 Oct 2025); the official count is 265 – to be reconciled.
+- Municipalities: 151 names on the public list; the official count is 149 – to be reconciled.
+- GIDC estates: 216 estates from GIDC's official 2026-27 allotment price list; GIDC states 239 functional estates – the rest to be added. Estate names are shown in English, as GIDC lists them.
+- Coming next: waste facilities for every district, region by region; the Symbiosis Simulator; listings and matching.
 
 ## Disclaimer
 

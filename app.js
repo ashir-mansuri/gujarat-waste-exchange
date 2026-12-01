@@ -93,6 +93,43 @@
     }).join(" › ") + "</div>";
   }
 
+  /* ---------- Talukas, municipalities, estates, facilities ---------- */
+  function splitName(str) { var p = String(str).split("|"); return { en: p[0], gu: p[1] || p[0] }; }
+  function nameList(arr) { return (arr || []).map(function (str) { return tr(splitName(str)); }); }
+  function namesChips(names) {
+    return '<div class="name-chips">' + names.map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div>";
+  }
+  function isChem(e) { return (G.chemicalEstates || []).indexOf(e) >= 0; }
+  function estateChips(list) {
+    return '<div class="name-chips">' + list.map(function (e) {
+      var c = (G.estateClusters || {})[e];
+      var chem = isChem(e) ? '<span class="tag">' + esc(t("chem_estate")) + "</span>" : "";
+      return c ? '<a class="chip" href="#/zone/' + c + '">' + esc(e) + chem + "</a>" : '<span class="chip">' + esc(e) + chem + "</span>";
+    }).join("") + "</div>";
+  }
+  var FAC_TYPES = { tsdf: "fac_tsdf", cetp: "fac_cetp", fetp: "fac_fetp", ewaste: "fac_ewaste" };
+  function facilityCard(f, showDistrict) {
+    var wl = f.wastes.map(function (id) {
+      var w = wasteById[id];
+      return w ? '<a class="chip" href="#/waste/' + id + '">' + esc(tr(w)) + "</a>" : "";
+    }).join("");
+    return '<div class="card fac-card f-' + f.type + '"><span class="type">' + esc(t(FAC_TYPES[f.type])) + "</span>" +
+      "<h3>" + esc(f.name) + "</h3><p>" + esc(tr(f, "what")) + "</p>" +
+      '<div class="meta">' + esc(tr(f, "place")) + (showDistrict ? " · " + esc(tr(districtById[f.district])) : "") + " " + statusPill(f.status) + "</div>" +
+      (wl ? '<div class="name-chips">' + wl + "</div>" : "") +
+      '<div class="src"><a href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + " ↗</a></div></div>";
+  }
+  function countAll(obj) { var n = 0; for (var k in (obj || {})) n += obj[k].length; return n; }
+  function adminSourceLine(keys) {
+    var links = [];
+    keys.forEach(function (k) {
+      (G.adminSources[k] || []).forEach(function (src) {
+        links.push('<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.en) + "</a>");
+      });
+    });
+    return '<p class="source-line">' + esc(t("source")) + ": " + links.join(" · ") + " · " + esc(t("last_checked")) + ": " + esc(fmtDate(G.checkedOn)) + "</p>";
+  }
+
   /* ---------- Header, menu and footer ---------- */
   function updateChrome() {
     document.documentElement.lang = lang;
@@ -149,7 +186,25 @@
       if ([c.en, c.gu].some(function (f) { return norm(f).indexOf(n) >= 0; }))
         places.push({ href: "#/zone/" + c.id, name: tr(c), sub: typeLabel(c.type) });
     });
-    return { wastes: wastes, places: places };
+    var hit = function (f) { return norm(f).indexOf(n) >= 0; };
+    var addNames = function (obj, label) {
+      Object.keys(obj || {}).forEach(function (did) {
+        obj[did].forEach(function (str) {
+          var nm = splitName(str);
+          if (hit(nm.en) || hit(nm.gu)) places.push({ href: "#/district/" + did, name: tr(nm), sub: t(label) + " · " + tr(districtById[did]) });
+        });
+      });
+    };
+    addNames(G.talukas, "search_taluka");
+    addNames(G.municipalities, "search_muni");
+    Object.keys(G.estates || {}).forEach(function (did) {
+      G.estates[did].forEach(function (e) {
+        if (!hit(e)) return;
+        var c = (G.estateClusters || {})[e];
+        places.push({ href: c ? "#/zone/" + c : "#/district/" + did, name: e, sub: t("search_estate") + " · " + tr(districtById[did]) });
+      });
+    });
+    return { wastes: wastes, places: places.slice(0, 80) };
   }
   function searchForm(value) {
     return '<form class="search-form" id="searchForm" role="search">' +
@@ -178,8 +233,10 @@
 
     var stats = [
       [G.districts.length, t("stat_districts")],
+      [countAll(G.talukas), t("stat_talukas")],
       [G.corporations.length, t("stat_corps")],
-      [G.clusters.length, t("stat_clusters")],
+      [countAll(G.municipalities), t("stat_munis")],
+      [countAll(G.estates), t("stat_estates")],
       [G.wastes.length, t("stat_wastes")]
     ].map(function (s) { return '<div class="stat"><b>' + s[0] + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
 
@@ -326,14 +383,24 @@
     var clusters = '<div class="place-list">' + G.clusters.map(function (c) {
       return placeItem("#/zone/" + c.id, tr(c), typeLabel(c.type) + " · " + tr(districtById[c.district]));
     }).join("") + "</div>";
-    return '<section class="section"><h2>' + esc(t("places_districts")) + " (" + G.districts.length + ")</h2>" + districts + "</section>" +
+    var estates = G.regions.map(function (r) {
+      return G.districts.filter(function (d) { return d.region === r.id && ((G.estates || {})[d.id] || []).length; }).map(function (d) {
+        var list = G.estates[d.id];
+        return '<details class="estates"><summary>' + esc(tr(d)) + ' <span class="sub-count">(' + list.length + ")</span></summary>" + estateChips(list) + "</details>";
+      }).join("");
+    }).join("");
+    var oc = G.officialCounts || {};
+    var countNote = '<p class="note-line">' + esc(t("count_note", { a: countAll(G.talukas), b: countAll(G.municipalities), c: oc.talukas, d: oc.municipalities })) + "</p>";
+    var estatesSection = '<section class="section"><h2>' + esc(t("places_estates")) + " (" + countAll(G.estates) + ")</h2>" +
+      '<p class="muted">' + esc(t("estates_note", { a: countAll(G.estates), b: oc.gidcEstates })) + " " + esc(t("estate_names_note")) + "</p>" + estates + "</section>";
+    return '<section class="section"><h2>' + esc(t("places_districts")) + " (" + G.districts.length + ")</h2>" + districts + countNote + "</section>" +
       '<section class="section" id="corps"><h2>' + esc(t("places_corps")) + " (" + G.corporations.length + ")</h2>" + corps + "</section>" +
-      '<section class="section"><h2>' + esc(t("places_clusters")) + " (" + G.clusters.length + ")</h2>" + clusters + "</section>";
+      '<section class="section"><h2>' + esc(t("places_clusters")) + " (" + G.clusters.length + ")</h2>" + clusters + "</section>" + estatesSection;
   }
 
   function viewPlaces() {
     return '<div class="wrap page"><div class="page-head"><h1>' + esc(t("places_title")) + "</h1><p>" + esc(t("places_intro")) + "</p></div>" +
-      placesBody() + sourceLine(G.sources.districts) + "</div>";
+      placesBody() + sourceLine(G.sources.districts) + adminSourceLine(["talukas", "municipalities", "estates"]) + "</div>";
   }
 
   function viewDistrict(id) {
@@ -342,6 +409,10 @@
     var region = regionById[d.region];
     var corps = G.corporations.filter(function (c) { return c.district === id; });
     var clusters = G.clusters.filter(function (c) { return c.district === id; });
+    var tal = nameList(G.talukas[id]);
+    var mun = nameList(G.municipalities[id]);
+    var est = (G.estates || {})[id] || [];
+    var facs = (G.facilities || []).filter(function (f) { return f.district === id; });
     var inside = corps.map(function (c) {
       return placeItem("#/city/" + c.id, tr(c), t("type_corp"), c.isNew ? '<span class="pill pill-new">' + esc(t("new_corp")) + "</span>" : "");
     }).concat(clusters.map(function (c) { return placeItem("#/zone/" + c.id, tr(c), typeLabel(c.type)); })).join("");
@@ -354,16 +425,25 @@
       '<div class="facts">' +
       '<div class="fact"><small>' + esc(t("hq")) + "</small><b>" + esc(tr(d, "hq")) + "</b></div>" +
       '<div class="fact"><small>' + esc(t("region")) + "</small><b>" + esc(tr(region)) + "</b></div>" +
-      (corps.length ? '<div class="fact"><small>' + esc(t("stat_corps")) + "</small><b>" + corps.length + "</b></div>" : "") +
-      '<div class="fact"><small>' + esc(t("stat_clusters")) + "</small><b>" + clusters.length + "</b></div>" +
+      '<div class="fact"><small>' + esc(t("stat_talukas")) + "</small><b>" + tal.length + "</b></div>" +
+      '<div class="fact"><small>' + esc(t("stat_munis")) + "</small><b>" + mun.length + "</b></div>" +
+      '<div class="fact"><small>' + esc(t("estates_h")) + "</small><b>" + est.length + "</b></div>" +
+      '<div class="fact"><small>' + esc(t("facilities_h")) + "</small><b>" + facs.length + "</b></div>" +
       "</div>" +
       '<section class="section"><h2>' + esc(t("industries")) + "</h2>" + chips(d.industries) + "</section>" +
       '<section class="section"><h2>' + esc(t("typical_waste")) + "</h2>" + wasteGrid(d.wastes) + "</section>" +
+      '<section class="section"><h2>' + esc(t("facilities_h")) + (facs.length ? ' <span class="sub-count">(' + facs.length + ")</span>" : "") + "</h2>" +
+      (facs.length ? '<div class="grid grid-2">' + facs.map(function (f) { return facilityCard(f, false); }).join("") + "</div>"
+                   : '<p class="muted">' + esc(t("facilities_soon")) + "</p>") + "</section>" +
       '<section class="section"><h2>' + esc(t("in_district")) + "</h2>" +
       (inside ? '<div class="place-list">' + inside + "</div>" : "") +
-      '<p class="muted small" style="margin-top:10px">' + esc(t("talukas_soon")) + "</p>" +
       '<div id="miniMap" class="mini-map" role="region" aria-label="' + esc(t("on_map")) + '"></div></section>' +
-      sourceLine(G.sources.districts) + "</div>";
+      '<section class="section"><h2>' + esc(t("talukas_h")) + ' <span class="sub-count">(' + tal.length + ")</span></h2>" + namesChips(tal) + "</section>" +
+      '<section class="section"><h2>' + esc(t("munis_h")) + ' <span class="sub-count">(' + mun.length + ")</span></h2>" +
+      (mun.length ? namesChips(mun) : '<p class="muted">' + esc(t("no_munis")) + "</p>") + "</section>" +
+      '<section class="section"><h2>' + esc(t("estates_h")) + ' <span class="sub-count">(' + est.length + ")</span></h2>" +
+      (est.length ? estateChips(est) + '<p class="note-line">' + esc(t("estate_names_note")) + "</p>" : '<p class="muted">' + esc(t("no_estates")) + "</p>") + "</section>" +
+      sourceLine(G.sources.districts) + adminSourceLine(["talukas", "municipalities", "estates"]) + "</div>";
   }
   function afterDistrict(id) {
     var d = districtById[id];
@@ -492,6 +572,7 @@
       .concat(inClusters.map(function (c) { return placeItem("#/zone/" + c.id, tr(c), typeLabel(c.type)); }));
     if (inCities) found.unshift(placeItem("#/places?region=corps", t("w_found_cities"), t("stat_corps")));
     var related = G.wastes.filter(function (x) { return x.cat === w.cat && x.id !== w.id; });
+    var facs = (G.facilities || []).filter(function (f) { return f.wastes.indexOf(id) >= 0; });
 
     return '<div class="wrap page">' +
       crumbs([{ label: t("nav_library"), href: "#/library" }, { label: tr(cat), href: "#/library?cat=" + cat.id }, { label: tr(w) }]) +
@@ -507,6 +588,8 @@
       "</div>" +
       '<section class="section"><h2>' + esc(t("w_found")) + "</h2>" +
       (found.length ? '<div class="place-list">' + found.join("") + "</div>" : '<p class="muted">' + esc(t("w_found_none")) + "</p>") + "</section>" +
+      (facs.length ? '<section class="section"><h2>' + esc(t("w_facilities")) + ' <span class="sub-count">(' + facs.length + ')</span></h2><p class="muted">' + esc(t("w_facilities_note")) + '</p><div class="grid grid-2">' +
+        facs.map(function (f) { return facilityCard(f, true); }).join("") + "</div></section>" : "") +
       (related.length ? '<section class="section"><h2>' + esc(t("related")) + '</h2><div class="grid grid-3">' + related.map(wasteCard).join("") + "</div></section>" : "") +
       "</div>";
   }
@@ -548,8 +631,9 @@
   }
 
   function viewAbout() {
-    var sources = Object.keys(G.sources).map(function (k) {
-      var s = G.sources[k];
+    var all = Object.keys(G.sources).map(function (k) { return G.sources[k]; });
+    Object.keys(G.adminSources || {}).forEach(function (k) { all = all.concat(G.adminSources[k]); });
+    var sources = all.map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.en) + "</a></li>";
     }).join("");
     return '<div class="wrap page"><div class="page-head"><h1>' + esc(t("about_title")) + "</h1></div>" +
