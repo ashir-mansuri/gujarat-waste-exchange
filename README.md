@@ -8,17 +8,16 @@ Inspired by industrial symbiosis in Kalundborg, Denmark, where neighbouring fact
 
 ## What's inside
 
-**Stage 4 (Symbiosis Simulator):** a new **Simulator** page. Connect one organisation's waste to another's need and see the yearly result: money saved by each side, tonnes reused, CO2 avoided, truck trips, payback on any set-up cost, and a 5-year projection.
+**Stage 4 (Symbiosis Simulator), now with real numbers:** a **Simulator** page. Connect one organisation's waste to another's need and see what the exchange is worth for each side: money, tonnes reused, CO2 avoided, truck trips, the users' payback and return on any set-up cost, and the value today over up to 20 years.
 
-- Five ready-made scenarios: Bharuch chemical cluster, Morbi ceramic waste, Alang steel, North Gujarat dairy whey and Gujarat 2030
-- **Suggest a network** for any district from its typical wastes
-- Edit every number; add or remove exchanges; red-badge waste is left out of the results and amber-badge waste shows the authorisation note
-- A **network diagram**, a **5-year chart** and a table per exchange
-- **Save** scenarios in the browser and **compare** two or more side by side; **Print** for handouts
-- **Classroom mode** for the projector: big numbers and sliders for the price and the transport share, so groups can negotiate until both sides gain
-- "Try it in the simulator" on every waste page and "Simulate this district" on every district page
+- **Real starting numbers** from Indian sources, each labelled Source, Calculated, Estimate or Rule under "Where the numbers come from" (with links and dates): TSDF and co-processing rates, Alang scrap prices, coal, pellet and feldspar prices, Banas Dairy's bio-CNG figures, the fly-ash transport rule, freight rates and truck emissions
+- **Real-world costs:** freight charged per truck trip (a half-full truck still costs a full trip, with a minimum charge and loading), seasonal supply (crop residue about 4 months a year), rejected loads, yearly paperwork for amber waste, and what the giver already earns from the waste today
+- **Business checks:** the price range that works for both sides, payback and return (IRR) for the side paying the set-up cost, value today (NPV) with year-1 ramp-up, price rise and a discount rate, an optional carbon price, **What matters most** (each number 20% lower or higher) and a safety margin
+- Five ready-made scenarios: Bharuch chemical cluster, Morbi ceramic waste, Alang steel, North Gujarat dairy (Banas model) and Gujarat 2030
+- **Suggest a network** for any district; edit every number; red-badge waste is left out and amber-badge waste shows the authorisation note
+- A network diagram, a running-total chart, a table per exchange; save, compare, print, and **Classroom mode** with price and transport-share sliders
 
-All simulator numbers are illustrative estimates and the organisations are examples, marked "(example)".
+The organisations are examples, marked "(example)". Get real quotes before any decision.
 
 **Stage 3 (data):** all 34 districts now list their **talukas (268)**, **municipalities (151)** and **GIDC industrial estates (216)**. **Waste facilities (88)**, each linked to its source and grouped by type on every district page: effluent treatment plants for South and Central Gujarat (incl. Vapi, Sachin, Pandesara, Palsana, Vatva, Naroda, Odhav, Narol and Nandesari), the Vadodara effluent channel, every common hazardous waste TSDF and incinerator in Gujarat (CPCB list), all 41 authorised e-waste recyclers (CPCB list, June 2023) and the 12 biomedical waste facilities on CPCB's 2008 list (to be re-checked).
 
@@ -59,14 +58,14 @@ To change the name, edit `GWX.config` at the top of `i18n.js`. To fix or add dat
 
 ### How the simulator calculates (per exchange, per year)
 
-- Tonnes a year = tonnes a month × 12
-- Transport = tonnes × km × freight rate (zero for a pipeline), split between the two sides by the "share paid by the giver"
-- Giver gains = (disposal cost avoided + price received) × tonnes − its share of transport
-- User gains = (raw material price × tonnes replaced − price paid − processing) × tonnes − its share of transport
-- CO2 avoided = tonnes × raw material replaced × CO2 per tonne − truck emissions
-- Payback = set-up cost ÷ total yearly gain; the 5-year total grows each year by the growth rate and subtracts the set-up cost once
-
-Where the waste is already sold today (scrap, for example), "gains" count the full sale and so look larger than the extra benefit of the exchange.
+- Tonnes a year = tonnes a month × months available; usable tonnes = tonnes × usable share
+- Truck trips = whole trucks needed each month × months; each trip costs the larger of (freight per tonne-km × truck load × km) and the minimum charge, plus loading and unloading. Pipelines have no trips; their cost is in the set-up and processing figures
+- Giver gains = (price + disposal cost avoided) × usable tonnes − today's income from the waste × tonnes − its share of transport
+- User gains = (value of what it replaces × tonnes replaced − price) × usable tonnes − processing × tonnes − yearly paperwork − its share of transport
+- Price range that works: from the lowest price the giver accepts to the highest the user can pay
+- CO2 avoided = usable tonnes × tonnes replaced × CO2 per tonne − truck emissions
+- Over the years: year 1 runs at the ramp-up share, then grows each year; all money rises with the price-rise rate. Value today (NPV) discounts every year's gain for everyone and subtracts the set-up cost. Payback and return (IRR) are for the users, who pay the set-up cost
+- What matters most: the value today is recalculated with each main number 20% lower and 20% higher
 
 ## Data status
 

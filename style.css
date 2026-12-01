@@ -431,3 +431,26 @@ details.estates[open] summary { margin-bottom: 10px; }
   .sim-grid { grid-template-columns: 1fr; }
   .card { box-shadow: none; break-inside: avoid; }
 }
+
+/* Stage 4b: realistic simulator additions */
+.sim-stats .stat small { display: block; margin-top: 4px; font-size: .76rem; color: var(--muted); line-height: 1.3; }
+.deal-zone { margin: 0; color: var(--forest-800); background: var(--sand-100); border-radius: 8px; padding: 6px 10px; line-height: 1.4; }
+.sim-margin { margin: 10px 4px 2px; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.sim-margin.pos { color: #1e5636; }
+.sim-margin.neg { color: #7d1c16; }
+.sim-sources h3 { font-size: 1rem; margin: 4px 0 10px; color: var(--forest-800); }
+.sim-sources h3 + .note-list { margin-bottom: 18px; }
+.note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.note-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .9rem; line-height: 1.5; }
+.note-list .kind { display: inline-block; text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .02em; padding: 3px 6px; border-radius: 999px; text-transform: uppercase; }
+.kind.k-src { background: var(--green-bg); color: #1e5636; }
+.kind.k-calc { background: #e4eef8; color: #1d4f7a; }
+.kind.k-est { background: var(--amber-bg); color: #7a4e00; }
+.kind.k-rule { background: var(--sand-100); color: var(--forest-800); border: 1px solid var(--line); }
+.src-links { font-size: .8rem; margin-top: 3px; color: var(--muted); }
+.src-links a { color: var(--forest-700); }
+@media (max-width: 640px) {
+  .note-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .note-list .kind { justify-self: start; }
+}
+.sim-stats .stat span { line-height: 1.3; display: block; margin-top: 2px; }
